@@ -38,7 +38,7 @@ export default function App() {
             <div className="sidebar-info">
               <figure className="avatar-box">
                 <img
-                  src="/assets/images/my_Profile.jpg"
+                  src="/assets/images/pf_work.jng"
                   alt="my_Profile"
                   width="80"
                 />
