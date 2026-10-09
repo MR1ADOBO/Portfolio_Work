@@ -1,0 +1,75 @@
+/* :where() keeps specificity at zero, so hosts that are already positioned
+   (sticky sidebar, absolutely placed button) keep their own position. */
+:where(.border-glow) {
+  position: relative;
+}
+
+.border-glow {
+  --bg-x: 50%;
+  --bg-y: 50%;
+  --bg-i: 0;
+  --bg-r: 160px;
+  --bg-w: 1.5px;
+}
+
+/* Soft blurred halo that spills slightly outside the edge */
+.border-glow__bloom {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  filter: blur(10px);
+  opacity: calc(var(--bg-i) * 0.75);
+  transition: opacity 0.25s ease;
+}
+
+/* Thin glowing line drawn only on the border (the middle is masked out) */
+.border-glow__ring {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--bg-w);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle var(--bg-r) at var(--bg-x) var(--bg-y),
+      var(--bg-c1) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle calc(var(--bg-r) * 0.8) at
+        calc(var(--bg-x) - var(--bg-r) * 0.45) calc(var(--bg-y) + var(--bg-r) * 0.25),
+      var(--bg-c2) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      circle calc(var(--bg-r) * 0.8) at
+        calc(var(--bg-x) + var(--bg-r) * 0.45) calc(var(--bg-y) - var(--bg-r) * 0.25),
+      var(--bg-c3) 0%,
+      transparent 70%
+    );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.border-glow__bloom > .border-glow__ring {
+  padding: calc(var(--bg-w) * 2.5);
+}
+
+.border-glow__ring--sharp {
+  z-index: 3;
+  opacity: var(--bg-i);
+  transition: opacity 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-glow__bloom,
+  .border-glow__ring--sharp {
+    transition: none;
+  }
+}

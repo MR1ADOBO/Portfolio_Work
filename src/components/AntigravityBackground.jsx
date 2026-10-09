@@ -1,15 +1,3 @@
-import Antigravity from "./Antigravity";
+import AuroraBackground from "./AuroraBackground";
 
-export default function AntigravityBackground() {
-  return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 0
-      }}
-    >
-      <Antigravity />
-    </div>
-  );
-}
+export default AuroraBackground;
